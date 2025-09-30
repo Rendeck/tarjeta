@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarjeta Digital 3D - Abogado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      perspective: 1500px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #ffffff, #f0f4f8);
+      border-radius: 20px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+      padding: 35px;
+      text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    }
+
+    /* Animación fade-in */
+    .card img, .card h2, .card p, .btn-whatsapp, .qr-container {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .card img { animation-delay: 0.2s; }
+    .card h2 { animation-delay: 0.4s; }
+    .card p { animation-delay: 0.6s; }
+    .btn-whatsapp { animation-delay: 0.8s; }
+    .qr-container { animation-delay: 1s; }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card img {
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      margin-bottom: 15px;
+      border: 4px solid #1a5276;
+      object-fit: cover;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+    }
+
+    .card img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      border: 4px solid #0d3b66;
+    }
+
+    .card h2 {
+      margin: 10px 0 5px 0;
+      font-size: 26px;
+      font-weight: 600;
+      background: linear-gradient(90deg, #003366, #1a5276, #1abc9c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card p {
+      margin: 5px 0;
+      color: #444;
+      font-size: 15px;
+    }
+
+    .btn-whatsapp {
+      display: block;
+      width: 90%;
+      margin: 15px auto;
+      padding: 12px 18px;
+      background: linear-gradient(90deg, #25d366, #1eb851);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: linear-gradient(90deg, #1ea851, #25d366);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 12px 28px rgba(37,211,102,0.6);
+      text-shadow: 0 0 5px rgba(255,255,255,0.6);
+    }
+
+    .qr-container {
+      margin: 20px 0;
+      border-radius: 15px;
+      overflow: hidden;
+      padding: 5px;
+      background: linear-gradient(45deg, #1a5276, #1abc9c);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: inline-block;
+    }
+
+    .qr-container img {
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .qr-container:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .footer img { width: 22px; height: 22px; }
+
+    @media (max-width: 480px) {
+      .card { padding: 25px; max-width: 350px; }
+      .card img { width: 100px; height: 100px; }
+      .card h2 { font-size: 22px; }
+      .qr-container img { width: 120px; height: 120px; }
+      .footer { font-size: 12px; }
+    }
+
+    @media (min-width: 992px) {
+      .card { max-width: 450px; padding: 35px; }
+      .card h2 { font-size: 28px; }
+      .card p { font-size: 16px; }
+      .qr-container img { width: 160px; height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <img src="https://sb.kaleidousercontent.com/67418/1000x1000/8fbbfc9296/cv-color-thumbnail.png" alt="Foto del Abogado" />
+    <h2>Juan Pérez</h2>
+    <p><strong>Abogado Especialista</strong></p>
+    <p>Derecho Civil y Penal</p>
+    <p>Email: juan.perez@example.com</p>
+    <p>Teléfono: 729 310 8476</p>
+
+    <a href="https://wa.me/5217293108476?text=Hola,%20quisiera%20más%20información" target="_blank" class="btn-whatsapp">
+      Contactar por WhatsApp
+    </a>
+
+    <div class="qr-container">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=mailto:juan.perez@example.com%20Tel:7293108476" alt="Código QR de contacto" />
+    </div>
+
+    <div class="footer">
+      <img src="https://cdn-icons-png.flaticon.com/512/806/806073.png" alt="Logo" />
+      <span>Bufete Jurídico · Ciudad de México</span>
+    </div>
+  </div>
+
+  <script>
+    // Efecto 3D según posición del mouse
+    const card = document.getElementById('card');
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const cx = rect.width/2;
+      const cy = rect.height/2;
+      const dx = (x - cx)/cx;
+      const dy = (y - cy)/cy;
+      card.style.transform = `rotateY(${dx*10}deg) rotateX(${-dy*10}deg) scale(1.02)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+    });
+  </script>
+</body>
+</html>
